@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fresh Flowers · The Gift Pantry & Florist</title>
+    <title>Flowers & Bouquets · The Gift Pantry & Florist</title>
     <link rel="icon" type="image/jpeg" href="images/logo2.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,26 +27,32 @@
             --white: #FFFFFF;
             --border-pink: #E9A8C5;
             --wa-green: #59CE72;
-            --radius: 28px;
+            --radius: 32px;
             --radius-sm: 18px;
             --shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
             --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.10);
         }
 
-        /* ===== ENTRANCE ANIMATIONS ===== */
-        .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .fade-up.d1 { animation-delay: 0.05s; }
-        .fade-up.d2 { animation-delay: 0.15s; }
-        .fade-up.d3 { animation-delay: 0.25s; }
-        .fade-up.d4 { animation-delay: 0.35s; }
-        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        /* ===== SEQUENTIAL FADE ===== */
+        .seq-item { opacity: 0; transform: translateY(40px); animation: seqFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .seq-item:nth-child(1) { animation-delay: 0.1s; }
+        .seq-item:nth-child(2) { animation-delay: 0.3s; }
+        .seq-item:nth-child(3) { animation-delay: 0.5s; }
+        @keyframes seqFadeUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
 
-        .reveal-up { opacity: 0; transform: translateY(50px); transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+        /* ===== HEAVY SCROLL REVEAL ===== */
+        .reveal-up { opacity: 0; transform: translateY(80px); transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
         .reveal-up.visible { opacity: 1; transform: translateY(0); }
-        .reveal-up.d1 { transition-delay: 0.05s; }
-        .reveal-up.d2 { transition-delay: 0.15s; }
-        .reveal-up.d3 { transition-delay: 0.25s; }
+        .reveal-up.d1 { transition-delay: 0.08s; }
+        .reveal-up.d2 { transition-delay: 0.18s; }
+        .reveal-up.d3 { transition-delay: 0.28s; }
 
+        .reveal-left { opacity: 0; transform: translateX(-140px); transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(140px); transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+        /* ===== FLOAT ===== */
         @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
         .float-icon { animation: float 3.5s ease-in-out infinite; }
 
@@ -56,11 +62,13 @@
         .logo { display: flex; align-items: center; gap: 10px; }
         .logo img { max-height: 42px; width: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.04)); }
         .logo-text { font-size: 1.1rem; font-weight: 600; color: #111111; letter-spacing: -0.5px; white-space: nowrap; }
+        .logo-text span { color: var(--pink-primary); }
         .nav-links { display: none; gap: 2.6rem; font-weight: 400; font-size: 0.9rem; letter-spacing: 0.3px; align-items: center; }
         .nav-links a { padding: 4px 0; transition: 0.2s; color: #2a2522; position: relative; }
         .nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--pink-primary); transition: 0.3s; }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
         .nav-wa { background: var(--wa-green); padding: 8px 22px; border-radius: 60px; font-weight: 500; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; transition: 0.25s; border: 1px solid rgba(89, 206, 114, 0.3); color: white; letter-spacing: 0.3px; }
+        .nav-wa i { color: white; }
         .nav-wa:hover { background: #4ab862; transform: scale(1.03); }
 
         .hamburger { font-size: 1.6rem; background: none; border: none; color: #E174A8; cursor: pointer; padding: 4px 6px; transition: 0.2s; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; margin-left: auto; }
@@ -81,311 +89,106 @@
         /* ===== BUTTONS ===== */
         .btn-wa-large { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 42px; background: var(--wa-green); color: white; border: none; border-radius: 60px; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.5px; transition: 0.3s; cursor: pointer; box-shadow: 0 8px 26px rgba(89, 206, 114, 0.3); }
         .btn-wa-large:hover { background: #4ab862; transform: translateY(-3px); box-shadow: 0 14px 34px rgba(89, 206, 114, 0.4); }
-        .btn-pink { background: var(--pink-primary); color: white; padding: 14px 38px; border-radius: 60px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s; border: none; font-size: 0.9rem; letter-spacing: 0.5px; cursor: pointer; }
-        .btn-pink:hover { background: var(--pink-dark); transform: translateY(-2px); }
 
         /* ===== FLOATING WHATSAPP ===== */
         .float-wa { position: fixed; bottom: 24px; right: 24px; background: var(--wa-green); color: white; width: 60px; height: 60px; border-radius: 40px; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 6px 28px rgba(89, 206, 114, 0.35); z-index: 100; transition: 0.3s; border: none; cursor: pointer; }
         .float-wa:hover { transform: scale(1.08) rotate(-4deg); }
 
-        /* ======================================== */
-        /* ===== HERO ===== */
-        /* ======================================== */
-        .page-hero {
-            position: relative;
-            padding: 90px 24px 70px;
-            text-align: center;
-            background: linear-gradient(180deg, rgba(244, 192, 217, 0) 0%, rgba(244, 192, 217, 0.7) 100%);
-            overflow: hidden;
-        }
-        .page-hero::before {
-            content: '';
-            position: absolute;
-            top: -60px; left: 50%;
-            transform: translateX(-50%);
-            width: 700px; height: 700px;
-            background: radial-gradient(circle, rgba(251, 232, 240, 0.9) 0%, transparent 70%);
-            z-index: 0;
-        }
-        .hero-eyebrow {
-            position: relative;
-            display: inline-block;
-            font-size: 0.68rem;
-            letter-spacing: 3.5px;
-            text-transform: uppercase;
-            color: var(--pink-primary);
-            font-weight: 500;
-            margin-bottom: 16px;
-        }
-        .hero-eyebrow::before, .hero-eyebrow::after {
-            content: '';
-            display: inline-block;
-            width: 26px;
-            height: 1px;
-            background: var(--pink-primary);
-            vertical-align: middle;
-            margin: 0 10px;
-            opacity: 0.5;
-        }
-        .page-hero h1 {
-            position: relative;
-            font-size: 3.4rem;
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            letter-spacing: -0.025em;
-            color: var(--text-primary);
-            line-height: 1.05;
-        }
-        .page-hero h1 .highlight {
-            color: var(--pink-primary);
-            font-weight: 600;
-            font-style: italic;
-        }
-        .page-hero p {
-            position: relative;
-            color: var(--text-secondary);
-            font-weight: 300;
-            margin: 16px auto 0;
-            font-size: 1.05rem;
-            max-width: 520px;
-            line-height: 1.75;
-        }
+        /* ===== PAGE HERO ===== */
+        .cat-hero { padding: 60px 0 20px; text-align: center; position: relative; }
+        .cat-hero h1 { font-size: 3rem; font-family: 'Playfair Display', serif; font-weight: 400; letter-spacing: -0.02em; color: var(--text-primary); }
+        .cat-hero h1 .highlight { color: var(--pink-primary); font-weight: 600; font-style: italic; }
+        .cat-hero p { color: var(--text-secondary); font-weight: 300; margin-top: 10px; font-size: 1.05rem; }
+        .cat-hero-divider { width: 60px; height: 2px; background: var(--pink-primary); margin: 18px auto 0; border-radius: 2px; }
 
-        /* ===== TRUST STRIP ===== */
-        .trust-strip {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-            margin: 10px auto 30px;
-        }
-        .trust-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            padding: 16px 20px;
-            border-radius: 16px;
-            border: 1px solid var(--border-pink);
-        }
-        .trust-item i {
-            width: 42px; height: 42px;
-            background: var(--pink-light);
-            color: var(--pink-primary);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1rem;
-            flex-shrink: 0;
-        }
-        .trust-item strong { display: block; font-size: 0.9rem; color: var(--text-primary); font-weight: 600; letter-spacing: 0.2px; }
-        .trust-item small { display: block; font-size: 0.78rem; color: var(--text-secondary); font-weight: 300; margin-top: 2px; }
-
-        /* ===== QUICK JUMP TABS ===== */
-        .tab-group { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 20px 0 6px; }
-        .tab-btn { background: white; border: 1.5px solid var(--border-pink); padding: 10px 24px; border-radius: 60px; font-weight: 500; font-size: 0.82rem; transition: 0.3s; cursor: pointer; color: #2a2522; display: inline-flex; align-items: center; gap: 8px; letter-spacing: 0.3px; }
-        .tab-btn i { font-size: 0.9rem; color: var(--pink-primary); }
-        .tab-btn:hover { border-color: var(--pink-primary); background: var(--pink-light); transform: translateY(-2px); }
-        .tab-btn.active { background: var(--pink-primary); border-color: var(--pink-primary); color: white; }
-        .tab-btn.active i { color: white; }
-
-        /* ======================================== */
-        /* ===== FLOWER SECTION (SPLIT LAYOUT) ===== */
-        /* ======================================== */
-        .flower-section {
-            margin: 64px 0 72px;
-            scroll-margin-top: 90px;
-        }
-        .section-header-block { margin-bottom: 26px; text-align: center; }
-        .section-header-block .eyebrow {
-            font-size: 0.68rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--pink-primary);
-            font-weight: 500;
-            margin-bottom: 8px;
-            display: inline-block;
-        }
-        .section-header-block h2 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            font-size: 2.2rem;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-            line-height: 1.1;
-        }
+        /* ===== SECTION HEADERS ===== */
+        .section-header-block { margin-bottom: 30px; text-align: center; }
+        .section-header-block .eyebrow { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--pink-primary); font-weight: 500; margin-bottom: 8px; display: inline-block; }
+        .section-header-block h2 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 2.2rem; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.1; }
         .section-header-block h2 .accent { font-style: italic; color: var(--pink-primary); font-weight: 500; }
-        .section-header-block .tagline {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            font-weight: 300;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-top: 8px;
-        }
+        .section-header-block .tagline { color: var(--text-secondary); font-size: 0.85rem; font-weight: 300; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 8px; }
 
-        .split-layout {
+        /* ======================================== */
+        /* ===== PRODUCT GRID ===== */
+        /* ======================================== */
+        .flower-section { margin: 40px 0 60px; scroll-margin-top: 90px; }
+
+        .prod-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 26px;
-            align-items: stretch;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 26px;
         }
-        .split-media {
+        .prod-card {
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-pink);
+            box-shadow: var(--shadow);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
             position: relative;
-            border-radius: var(--radius);
-            overflow: hidden;
-            border: 1px solid var(--border-pink);
-            box-shadow: var(--shadow);
-            min-height: 320px;
-            background: var(--pink-light);
-        }
-        .split-media img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-            transition: 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .split-media:hover img { transform: scale(1.05); }
-        .split-media-badge {
-            position: absolute;
-            top: 16px; left: 16px;
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(6px);
-            padding: 6px 16px;
-            border-radius: 60px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--pink-primary);
-        }
-        .split-content {
-            background: white;
-            border-radius: var(--radius);
-            border: 1px solid var(--border-pink);
-            box-shadow: var(--shadow);
-            overflow: hidden;
             display: flex;
             flex-direction: column;
         }
-        .price-list-header {
-            padding: 22px 28px;
-            border-bottom: 1px solid rgba(233, 168, 197, 0.35);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .prod-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--pink-primary);
+        }
+        .prod-card .prod-image-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
             background: var(--pink-light);
         }
-        .price-list-header span:first-child {
-            font-size: 0.68rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            font-weight: 500;
+        .prod-card .prod-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .price-list-header span:last-child {
-            font-size: 0.68rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-        .price-list { flex: 1; display: flex; flex-direction: column; }
-        .price-row {
+        .prod-card:hover .prod-image-wrap img { transform: scale(1.05); }
+        .prod-card .prod-info {
+            padding: 14px 16px 18px;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 15px 28px;
-            border-bottom: 1px solid rgba(233, 168, 197, 0.25);
-            transition: 0.2s;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
         }
+        .prod-card .prod-name {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 500;
+            font-size: 0.92rem;
+            color: var(--text-primary);
+            letter-spacing: 0.1px;
+            line-height: 1.4;
+        }
+        .prod-card .prod-price {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--pink-primary);
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== SECTION ORDER CTA ===== */
+        .section-order { margin-top: 22px; text-align: center; padding: 28px 22px; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: var(--radius); border: 1px solid var(--border-pink); }
+        .section-order p { color: var(--text-secondary); font-size: 0.88rem; font-weight: 300; margin-bottom: 14px; letter-spacing: 0.3px; }
+        .section-order p strong { color: var(--text-primary); font-weight: 600; }
+
+        /* ======================================== */
+        /* ===== EXTRAS ===== */
+        /* ======================================== */
+        .price-card { background: white; border-radius: var(--radius); border: 1px solid var(--border-pink); box-shadow: var(--shadow); overflow: hidden; }
+        .price-list-header { padding: 22px 28px; border-bottom: 1px solid rgba(233, 168, 197, 0.35); display: flex; justify-content: space-between; align-items: center; background: var(--pink-light); }
+        .price-list-header span { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary); font-weight: 500; }
+        .price-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 28px; border-bottom: 1px solid rgba(233, 168, 197, 0.25); transition: 0.2s; }
         .price-row:nth-child(even) { background: rgba(251, 232, 240, 0.28); }
         .price-row:hover { background: var(--pink-light); }
         .price-row:last-child { border-bottom: none; }
-        .price-row .row-name {
-            font-weight: 500;
-            font-size: 0.95rem;
-            color: var(--text-primary);
-            letter-spacing: 0.2px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .price-row .row-name::before {
-            content: '';
-            width: 5px; height: 5px;
-            background: var(--pink-primary);
-            border-radius: 50%;
-            flex-shrink: 0;
-            opacity: 0.6;
-        }
-        .price-row .row-price {
-            color: var(--pink-primary);
-            font-weight: 600;
-            font-size: 0.95rem;
-            letter-spacing: 0.3px;
-            white-space: nowrap;
-        }
-
-        /* ===== SECTION FOOTER (single order button) ===== */
-        .section-order {
-            margin-top: 26px;
-            text-align: center;
-            padding: 30px 24px;
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: var(--radius);
-            border: 1px solid var(--border-pink);
-        }
-        .section-order p {
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-            font-weight: 300;
-            margin-bottom: 14px;
-            letter-spacing: 0.3px;
-        }
-        .section-order p strong { color: var(--text-primary); font-weight: 600; }
-
-        /* ===== BOTTOM CTA ===== */
-        .bottom-cta {
-            background: linear-gradient(145deg, #FFFFFF, var(--pink-light));
-            border: 1px solid var(--border-pink);
-            border-radius: var(--radius);
-            padding: 50px 32px;
-            text-align: center;
-            margin: 40px 0 50px;
-            box-shadow: var(--shadow);
-            position: relative;
-            overflow: hidden;
-        }
-        .bottom-cta::before {
-            content: '';
-            position: absolute;
-            top: -40px; right: -40px;
-            width: 180px; height: 180px;
-            background: radial-gradient(circle, rgba(217, 47, 120, 0.08) 0%, transparent 70%);
-        }
-        .bottom-cta .cta-icon {
-            font-size: 2rem;
-            color: var(--pink-primary);
-            margin-bottom: 14px;
-        }
-        .bottom-cta h2 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            font-size: 1.8rem;
-            color: var(--text-primary);
-            letter-spacing: -0.01em;
-        }
-        .bottom-cta p {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            font-weight: 300;
-            max-width: 500px;
-            margin: 10px auto 22px;
-            line-height: 1.7;
-        }
+        .price-row .row-name { font-weight: 500; font-size: 0.95rem; color: var(--text-primary); letter-spacing: 0.2px; display: flex; align-items: center; gap: 10px; }
+        .price-row .row-name::before { content: ''; width: 5px; height: 5px; background: var(--pink-primary); border-radius: 50%; flex-shrink: 0; opacity: 0.6; }
+        .price-row .row-price { color: var(--pink-primary); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.3px; white-space: nowrap; }
 
         /* ===== TERMS MODAL ===== */
         .terms-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
@@ -409,6 +212,7 @@
         .footer-links a:hover { color: #FFFFFF; padding-left: 6px; }
         .footer p { color: rgba(255,255,255,0.75); font-weight: 300; font-size: 0.9rem; letter-spacing: 0.2px; }
         .footer-social i { font-size: 1.5rem; margin-right: 22px; color: rgba(255,255,255,0.75); transition: 0.3s; cursor: pointer; }
+        .footer-social a { display: inline-block; color: inherit; }
         .footer-social i:hover { color: #FFFFFF; transform: translateY(-4px); }
         .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
         .footer-bottom .developer-credit a { color: rgba(255,255,255,0.8); font-weight: 500; transition: 0.3s; }
@@ -418,33 +222,36 @@
         @media (min-width: 768px) {
             .nav-links { display: flex; }
             .hamburger { display: none; }
-            .page-hero h1 { font-size: 4.2rem; }
-            .trust-strip { grid-template-columns: repeat(3, 1fr); }
-            .split-layout { grid-template-columns: 1fr 1.05fr; align-items: center; }
-            .split-media { min-height: 420px; }
-            .section-header-block { text-align: left; margin-bottom: 30px; }
+            .cat-hero h1 { font-size: 3.4rem; }
+            .prod-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+            .prod-card .prod-info { padding: 16px 18px 20px; }
+            .prod-card .prod-name { font-size: 1rem; }
+            .prod-card .prod-price { font-size: 1rem; }
+            .section-header-block { margin-bottom: 34px; }
             .section-header-block h2 { font-size: 2.5rem; }
-            .footer-grid { grid-template-columns: 1fr 1fr 1fr; gap: 44px; }
+        }
+        @media (min-width: 1024px) {
+            .prod-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; }
         }
         @media (max-width: 768px) {
             .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
         }
         @media (max-width: 480px) {
-            .page-hero { padding: 60px 18px 40px; }
-            .page-hero h1 { font-size: 2.2rem; }
-            .tab-btn { padding: 8px 16px; font-size: 0.75rem; }
-            .section-header-block h2 { font-size: 1.6rem; }
-            .split-media { min-height: 220px; }
+            .cat-hero h1 { font-size: 2.2rem; }
+            .prod-grid { gap: 14px; }
+            .prod-card .prod-info { padding: 12px 12px 16px; }
+            .prod-card .prod-name { font-size: 0.82rem; }
+            .prod-card .prod-price { font-size: 0.82rem; }
+            .btn-wa-large { padding: 13px 28px; font-size: 0.85rem; width: 100%; }
+            .section-order { padding: 24px 18px; }
             .price-row { padding: 13px 18px; }
             .price-row .row-name { font-size: 0.85rem; gap: 8px; }
             .price-row .row-price { font-size: 0.85rem; }
             .price-list-header { padding: 16px 18px; }
-            .btn-wa-large { padding: 13px 28px; font-size: 0.85rem; width: 100%; }
-            .section-order { padding: 24px 18px; }
             .footer-grid { grid-template-columns: 1fr; gap: 28px; }
             .logo-text { font-size: 0.9rem; }
-            .bottom-cta { padding: 36px 22px; }
-            .bottom-cta h2 { font-size: 1.4rem; }
+            .section-header-block h2 { font-size: 1.6rem; }
+            .float-wa { width: 54px; height: 54px; font-size: 1.7rem; bottom: 18px; right: 18px; }
         }
     </style>
 </head>
@@ -459,7 +266,7 @@
             </div>
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="catalogue.html" class="active">Fresh Flowers</a>
+                <a href="catalogue.html" class="active">Flowers / Bouquets</a>
                 <a href="hampers.html">Hampers</a>
                 <a href="order.html">Contact</a>
                 <a href="#" class="nav-wa" onclick="openWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp</a>
@@ -471,9 +278,8 @@
         </div>
         <div class="mobile-menu" id="mobileMenu">
             <a href="index.html"><i class="fas fa-home"></i> Home</a>
-            <a href="catalogue.html"><i class="fas fa-seedling"></i> Fresh Flowers</a>
-            <a href="catalogue.html#mixed" class="mobile-sub"><i class="fas fa-leaf"></i> Mixed Flowers</a>
-            <a href="catalogue.html#roses" class="mobile-sub"><i class="fas fa-spa"></i> Red Roses</a>
+            <a href="catalogue.html"><i class="fas fa-spa"></i> Flowers / Bouquets</a>
+            <a href="catalogue.html#bouquets" class="mobile-sub"><i class="fas fa-spa"></i> Bouquets</a>
             <a href="catalogue.html#extras" class="mobile-sub"><i class="fas fa-gift"></i> Extras</a>
             <a href="hampers.html"><i class="fas fa-box"></i> Hampers</a>
             <a href="order.html"><i class="fas fa-envelope"></i> Contact</a>
@@ -482,147 +288,126 @@
     </nav>
 
     <!-- ===== HERO ===== -->
-    <section class="page-hero">
-        <div class="container">
-            <span class="hero-eyebrow fade-up d1">The Gift Pantry Collection</span>
-            <h1 class="fade-up d2">Fresh <span class="highlight">Flowers</span></h1>
-            <p class="fade-up d3">Hand-tied blooms and curated arrangements, made with intention — for every moment worth celebrating.</p>
-        </div>
+    <section class="container cat-hero">
+        <h1 class="seq-item">Flowers &amp; <span class="highlight">Bouquets</span></h1>
+        <p class="seq-item">Beautiful blooms, thoughtfully arranged for every occasion.</p>
+        <div class="cat-hero-divider seq-item"></div>
     </section>
 
-    <!-- ===== TRUST STRIP ===== -->
-    <div class="container">
-        <div class="trust-strip fade-up d3">
-            <div class="trust-item">
-                <i class="fas fa-seedling"></i>
-                <div><strong>Freshly Sourced</strong><small>Blooms chosen for beauty &amp; longevity</small></div>
-            </div>
-            <div class="trust-item">
-                <i class="fas fa-hand-sparkles"></i>
-                <div><strong>Hand-Arranged</strong><small>Each bouquet styled with care</small></div>
-            </div>
-            <div class="trust-item">
-                <i class="fas fa-truck"></i>
-                <div><strong>Pretoria East Delivery</strong><small>Delivered fresh to your door</small></div>
-            </div>
-        </div>
-
-        <!-- ===== QUICK JUMP TABS ===== -->
-        <div class="tab-group fade-up d4">
-            <a href="#mixed" class="tab-btn active"><i class="fas fa-leaf"></i> Mixed Flowers</a>
-            <a href="#roses" class="tab-btn"><i class="fas fa-spa"></i> Red Roses</a>
-            <a href="#extras" class="tab-btn"><i class="fas fa-gift"></i> Extras</a>
-        </div>
-    </div>
-
-    <!-- ===== 1. MIXED FLOWERS ===== -->
-    <section id="mixed" class="container flower-section">
+    <!-- ===== BOUQUETS ===== -->
+    <section id="bouquets" class="container flower-section">
         <div class="section-header-block reveal-up d1">
-            <span class="eyebrow">01 — Mixed Collection</span>
-            <h2>Mixed <span class="accent">Flowers</span></h2>
-            <div class="tagline">Fresh • Vibrant • For Every Occasion</div>
-        </div>
-
-        <div class="split-layout">
-            <div class="split-media reveal-up d1">
-                <img src="images/pic42.jpg" alt="Mixed Flowers arrangement" />
-                <div class="split-media-badge">Bestseller</div>
-            </div>
-
-            <div class="split-content reveal-up d2">
-                <div class="price-list-header"><span>Arrangement</span><span>Price</span></div>
-                <div class="price-list">
-                    <div class="price-row"><span class="row-name">Lilac Sunshine Mix</span><span class="row-price">R350</span></div>
-                    <div class="price-row"><span class="row-name">Eucalyptus Sunshine Mix</span><span class="row-price">R350</span></div>
-                    <div class="price-row"><span class="row-name">Medium Size Mixed Bouquet</span><span class="row-price">R550</span></div>
-                    <div class="price-row"><span class="row-name">Red Country Mini Bunch</span><span class="row-price">R120</span></div>
-                    <div class="price-row"><span class="row-name">Sunflower Bliss</span><span class="row-price">R650</span></div>
-                    <div class="price-row"><span class="row-name">Bridal Bouquet</span><span class="row-price">R700</span></div>
-                    <div class="price-row"><span class="row-name">Sympathy Basket</span><span class="row-price">R550</span></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-order reveal-up d3">
-            <p><strong>Love this collection?</strong> Let's create something beautiful for you.</p>
-            <button class="btn-wa-large" onclick="openWhatsAppMixed()"><i class="fab fa-whatsapp"></i> Order Mixed Flowers</button>
-        </div>
-    </section>
-
-    <!-- ===== 2. RED ROSES ===== -->
-    <section id="roses" class="container flower-section">
-        <div class="section-header-block reveal-up d1">
-            <span class="eyebrow">02 — Signature Collection</span>
-            <h2>Red <span class="accent">Roses</span></h2>
+            <span class="eyebrow">Our Collection</span>
+            <h2>Bouquets &amp; <span class="accent">Roses</span></h2>
             <div class="tagline">Timeless • Romantic • Luxury</div>
         </div>
 
-        <div class="split-layout">
-            <div class="split-media reveal-up d1">
-                <img src="images/pic43.jpg" alt="Red Roses arrangement" />
-                <div class="split-media-badge">Romantic</div>
+        <div class="prod-grid">
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic50.jpg" alt="80 Roses with Gypsophila" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">80 Roses with Gypsophila</div>
+                    <div class="prod-price">R2,250</div>
+                </div>
             </div>
-
-            <div class="split-content reveal-up d2">
-                <div class="price-list-header"><span>Arrangement</span><span>Price</span></div>
-                <div class="price-list">
-                    <div class="price-row"><span class="row-name">20 Red Roses</span><span class="row-price">R500</span></div>
-                    <div class="price-row"><span class="row-name">20 Red Roses with Gyp</span><span class="row-price">R850</span></div>
-                    <div class="price-row"><span class="row-name">40 Roses</span><span class="row-price">R1,000</span></div>
-                    <div class="price-row"><span class="row-name">60 Roses — Luxury Wrapping</span><span class="row-price">R1,500</span></div>
-                    <div class="price-row"><span class="row-name">80 Roses — Luxury Wrapping</span><span class="row-price">R2,000</span></div>
-                    <div class="price-row"><span class="row-name">100 Roses — Luxury Wrapping</span><span class="row-price">R2,500</span></div>
-                    <div class="price-row"><span class="row-name">150 Roses — Luxury Wrapping</span><span class="row-price">R3,750</span></div>
-                    <div class="price-row"><span class="row-name">200 Roses — Luxury Wrapping</span><span class="row-price">R5,000</span></div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic51.jpg" alt="40 Roses with Gypsophila" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">40 Roses with Gypsophila</div>
+                    <div class="prod-price">R1,250</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic52.jpg" alt="20 Pink Roses with Gypsophila" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">20 Pink Roses with Gypsophila</div>
+                    <div class="prod-price">R850</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic53.jpg" alt="20 Red Roses with Gypsophila" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">20 Red Roses with Gypsophila</div>
+                    <div class="prod-price">R850</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic54.jpg" alt="20 White Roses with Gypsophila" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">20 White Roses with Gypsophila</div>
+                    <div class="prod-price">R850</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic55.jpg" alt="40 Pink Cerise with Gypsophila" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">40 Pink Cerise with Gypsophila</div>
+                    <div class="prod-price">R1,250</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic56.jpg" alt="100 Pink Cerise with Gypsophila" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">100 Pink Cerise with Gypsophila</div>
+                    <div class="prod-price">R2,500</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic57.jpg" alt="20 White Roses" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">20 White Roses</div>
+                    <div class="prod-price">R650</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic58.jpg" alt="40 Orange Roses with Lilies" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">40 Orange Roses with Lilies</div>
+                    <div class="prod-price">R1,450</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic59.jpg" alt="20 White Roses" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">20 White Roses</div>
+                    <div class="prod-price">R650</div>
+                </div>
+            </div>
+            <div class="prod-card reveal-up d1">
+                <div class="prod-image-wrap"><img src="images/pic60.jpg" alt="40 Pink Cerise with Luxury Wrapping & Gypsophila" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">40 Pink Cerise with Luxury Wrapping &amp; Gypsophila</div>
+                    <div class="prod-price">R1,450</div>
                 </div>
             </div>
         </div>
 
-        <div class="section-order reveal-up d3">
-            <p><strong>Celebrating something special?</strong> Let us help you say it with roses.</p>
-            <button class="btn-wa-large" onclick="openWhatsAppRoses()"><i class="fab fa-whatsapp"></i> Order Red Roses</button>
+        <div class="section-order reveal-up d2">
+            <p><strong>Love what you see?</strong> Let's create something beautiful for you.</p>
+            <button class="btn-wa-large" onclick="openWhatsAppBouquets()"><i class="fab fa-whatsapp"></i> Order Bouquets on WhatsApp</button>
         </div>
     </section>
 
-    <!-- ===== 3. EXTRAS ===== -->
+    <!-- ===== EXTRAS ===== -->
     <section id="extras" class="container flower-section">
         <div class="section-header-block reveal-up d1">
-            <span class="eyebrow">03 — Add-Ons</span>
+            <span class="eyebrow">Add-Ons</span>
             <h2>Little <span class="accent">Extras</span></h2>
             <div class="tagline">Little Extras, Big Smiles</div>
         </div>
 
-        <div class="split-layout">
-            <div class="split-media reveal-up d1">
-                <img src="images/pic44.jpg" alt="Gift extras" />
-                <div class="split-media-badge">Add-on</div>
-            </div>
-
-            <div class="split-content reveal-up d2">
-                <div class="price-list-header"><span>Item</span><span>Price</span></div>
-                <div class="price-list">
-                    <div class="price-row"><span class="row-name">Small Teddy</span><span class="row-price">R69</span></div>
-                    <div class="price-row"><span class="row-name">Medium Teddy</span><span class="row-price">R100</span></div>
-                    <div class="price-row"><span class="row-name">Big Teddy</span><span class="row-price">R1,500</span></div>
-                    <div class="price-row"><span class="row-name">Baby Basket</span><span class="row-price">R1,500</span></div>
-                    <div class="price-row"><span class="row-name">Chocolates</span><span class="row-price">On enquiry</span></div>
-                </div>
-            </div>
+        <div class="price-card reveal-up d2">
+            <div class="price-list-header"><span>Item</span><span>Price</span></div>
+            <div class="price-row"><span class="row-name">Small Teddy</span><span class="row-price">R69</span></div>
+            <div class="price-row"><span class="row-name">Medium Teddy</span><span class="row-price">R100</span></div>
+            <div class="price-row"><span class="row-name">Big Teddy</span><span class="row-price">R1,500</span></div>
+            <div class="price-row"><span class="row-name">Baby Basket</span><span class="row-price">R1,500</span></div>
+            <div class="price-row"><span class="row-name">Chocolates</span><span class="row-price">On enquiry</span></div>
         </div>
 
         <div class="section-order reveal-up d3">
             <p><strong>Make it extra special.</strong> Add a little something to your gift.</p>
             <button class="btn-wa-large" onclick="openWhatsAppExtras()"><i class="fab fa-whatsapp"></i> Order Extras</button>
-        </div>
-    </section>
-
-    <!-- ===== BOTTOM CTA ===== -->
-    <section class="container">
-        <div class="bottom-cta reveal-up d1">
-            <div class="cta-icon"><i class="fas fa-comments float-icon"></i></div>
-            <h2>Not Sure What to Choose?</h2>
-            <p>Tell us the occasion, budget and colours you love — we'll help you create something beautiful.</p>
-            <button class="btn-pink" onclick="openWhatsAppCustom()"><i class="fas fa-magic"></i> Chat With Our Florist</button>
         </div>
     </section>
 
@@ -642,7 +427,7 @@
                     <h4>Quick Links</h4>
                     <div class="footer-links">
                         <a href="index.html">Home</a>
-                        <a href="catalogue.html">Fresh Flowers</a>
+                        <a href="catalogue.html">Flowers / Bouquets</a>
                         <a href="hampers.html">Hampers</a>
                         <a href="order.html">Contact</a>
                         <a href="#" onclick="openWhatsApp()">Order on WhatsApp</a>
@@ -699,42 +484,25 @@
             });
         });
 
-        // ===== TAB ACTIVE STATE =====
-        const tabs = document.querySelectorAll('.tab-btn');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', function() {
-                tabs.forEach(t => t.classList.remove('active'));
-                this.classList.add('active');
-            });
-        });
-
         // ===== WHATSAPP FUNCTIONS =====
         function openWhatsApp() {
             const msg = encodeURIComponent('Hi The Gift Pantry & Florist, I\'d like to place an order. Please assist me.');
             window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
         }
-        function openWhatsAppMixed() {
-            const msg = encodeURIComponent('Hi The Gift Pantry & Florist, I\'m interested in your Mixed Flowers collection. Please assist me with availability and ordering.');
-            window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
-        }
-        function openWhatsAppRoses() {
-            const msg = encodeURIComponent('Hi The Gift Pantry & Florist, I\'m interested in your Red Roses collection. Please assist me with availability and ordering.');
+        function openWhatsAppBouquets() {
+            const msg = encodeURIComponent('Hi The Gift Pantry & Florist, I\'m interested in your bouquets. Please assist me with availability and ordering.');
             window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
         }
         function openWhatsAppExtras() {
-            const msg = encodeURIComponent('Hi The Gift Pantry & Florist, I\'m interested in your Extras collection. Please assist me with availability and ordering.');
-            window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
-        }
-        function openWhatsAppCustom() {
-            const msg = encodeURIComponent('Hi The Gift Pantry & Florist, I\'d like help choosing a flower arrangement. Please assist me.');
+            const msg = encodeURIComponent('Hi The Gift Pantry & Florist, I\'m interested in your extras. Please assist me with availability and ordering.');
             window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
         }
 
         // ===== SCROLL REVEAL =====
-        const revealElements = document.querySelectorAll('.reveal-up');
+        const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-        }, { threshold: 0.10, rootMargin: '0px 0px -20px 0px' });
+        }, { threshold: 0.10, rootMargin: '0px 0px -80px 0px' });
         revealElements.forEach(el => revealObserver.observe(el));
 
         // ===== MODALS =====
