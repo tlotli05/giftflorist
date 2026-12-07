@@ -34,9 +34,7 @@
         }
         .playfair { font-family: 'Playfair Display', serif; }
 
-        /* ======================================== */
-        /* ===== HEAVY SCROLL REVEAL ANIMATIONS ===== */
-        /* ======================================== */
+        /* ===== HEAVY SCROLL REVEAL ===== */
         .reveal-left, .reveal-right, .reveal-up, .reveal-down, .reveal-scale {
             opacity: 0;
             transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -52,7 +50,6 @@
         .reveal-down.visible { opacity: 1; transform: translateY(0); }
         .reveal-scale { transform: scale(0.65) translateY(50px); }
         .reveal-scale.visible { opacity: 1; transform: scale(1) translateY(0); }
-
         .reveal-left.d1, .reveal-right.d1, .reveal-up.d1, .reveal-down.d1, .reveal-scale.d1 { transition-delay: 0.10s; }
         .reveal-left.d2, .reveal-right.d2, .reveal-up.d2, .reveal-down.d2, .reveal-scale.d2 { transition-delay: 0.22s; }
         .reveal-left.d3, .reveal-right.d3, .reveal-up.d3, .reveal-down.d3, .reveal-scale.d3 { transition-delay: 0.34s; }
@@ -358,7 +355,7 @@
             </div>
             <div class="nav-links">
                 <a href="index.html" class="active">Home</a>
-                <a href="catalogue.html">Fresh Flowers</a>
+                <a href="catalogue.html">Flowers / Bouquets</a>
                 <a href="hampers.html">Hampers</a>
                 <a href="order.html">Contact</a>
                 <a href="#" class="nav-wa" onclick="openWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp</a>
@@ -370,9 +367,8 @@
         </div>
         <div class="mobile-menu" id="mobileMenu">
             <a href="index.html"><i class="fas fa-home"></i> Home</a>
-            <a href="catalogue.html"><i class="fas fa-seedling"></i> Fresh Flowers</a>
-            <a href="catalogue.html#mixed" class="mobile-sub"><i class="fas fa-leaf"></i> Mixed Flowers</a>
-            <a href="catalogue.html#roses" class="mobile-sub"><i class="fas fa-spa"></i> Red Roses</a>
+            <a href="catalogue.html"><i class="fas fa-spa"></i> Flowers / Bouquets</a>
+            <a href="catalogue.html#bouquets" class="mobile-sub"><i class="fas fa-spa"></i> Bouquets</a>
             <a href="catalogue.html#extras" class="mobile-sub"><i class="fas fa-gift"></i> Extras</a>
             <a href="hampers.html"><i class="fas fa-box"></i> Hampers</a>
             <a href="order.html"><i class="fas fa-envelope"></i> Contact</a>
@@ -438,11 +434,11 @@
                 </div>
             </div>
             <div class="cat-card reveal-right d2">
-                <img src="images/pic32.jpg" alt="Fresh Flowers" />
+                <img src="images/pic32.jpg" alt="Flowers & Bouquets" />
                 <div class="cat-label">
-                    <h3><i class="fas fa-seedling"></i>Floral Collection</h3>
+                    <h3><i class="fas fa-spa"></i>Flowers &amp; Bouquets</h3>
                     <p>Beautiful blooms arranged to make someone feel special.</p>
-                    <a href="catalogue.html" class="btn-outline">Explore Floral <i class="fas fa-arrow-right" style="margin-left:6px;"></i></a>
+                    <a href="catalogue.html" class="btn-outline">Explore Flowers <i class="fas fa-arrow-right" style="margin-left:6px;"></i></a>
                 </div>
             </div>
         </div>
@@ -607,7 +603,7 @@
                     <h4>Quick Links</h4>
                     <div class="footer-links">
                         <a href="index.html">Home</a>
-                        <a href="catalogue.html">Fresh Flowers</a>
+                        <a href="catalogue.html">Flowers / Bouquets</a>
                         <a href="hampers.html">Hampers</a>
                         <a href="order.html">Contact</a>
                         <a href="#" onclick="openWhatsApp()">Order on WhatsApp</a>
@@ -660,7 +656,7 @@
     <a href="#" onclick="openWhatsApp()" class="float-wa" aria-label="Chat with us"><i class="fab fa-whatsapp"></i></a>
 
     <script>
-        // ===== WHATSAPP NUMBER (updated) =====
+        // ===== WHATSAPP NUMBER =====
         const whatsappNumber = '27637395139';
 
         // ===== HAMBURGER TOGGLE =====
