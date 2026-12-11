@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,29 +33,6 @@
             --shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
             --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.10);
         }
-
-        /* ===== SEQUENTIAL FADE ===== */
-        .seq-item { opacity: 0; transform: translateY(40px); animation: seqFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .seq-item:nth-child(1) { animation-delay: 0.1s; }
-        .seq-item:nth-child(2) { animation-delay: 0.3s; }
-        .seq-item:nth-child(3) { animation-delay: 0.5s; }
-        @keyframes seqFadeUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
-
-        /* ===== HEAVY SCROLL REVEAL ===== */
-        .reveal-up { opacity: 0; transform: translateY(80px); transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
-        .reveal-up.visible { opacity: 1; transform: translateY(0); }
-        .reveal-up.d1 { transition-delay: 0.08s; }
-        .reveal-up.d2 { transition-delay: 0.18s; }
-        .reveal-up.d3 { transition-delay: 0.28s; }
-
-        .reveal-left { opacity: 0; transform: translateX(-140px); transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
-        .reveal-left.visible { opacity: 1; transform: translateX(0); }
-        .reveal-right { opacity: 0; transform: translateX(140px); transition: opacity 1.4s cubic-bezier(0.16, 1, 0.3, 1), transform 1.4s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
-        .reveal-right.visible { opacity: 1; transform: translateX(0); }
-
-        /* ===== FLOAT ===== */
-        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-        .float-icon { animation: float 3.5s ease-in-out infinite; }
 
         /* ===== NAVBAR ===== */
         .navbar { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 14px 0; border-bottom: 1px solid rgba(233, 168, 197, 0.2); position: sticky; top: 0; z-index: 50; transition: 0.3s; }
@@ -125,13 +103,13 @@
             overflow: hidden;
             border: 1px solid var(--border-pink);
             box-shadow: var(--shadow);
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s;
             position: relative;
             display: flex;
             flex-direction: column;
         }
         .prod-card:hover {
-            transform: translateY(-6px);
+            transform: translateY(-4px);
             box-shadow: var(--shadow-hover);
             border-color: var(--pink-primary);
         }
@@ -145,9 +123,9 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .prod-card:hover .prod-image-wrap img { transform: scale(1.05); }
+        .prod-card:hover .prod-image-wrap img { transform: scale(1.04); }
         .prod-card .prod-info {
             padding: 14px 16px 18px;
             display: flex;
@@ -289,158 +267,170 @@
 
     <!-- ===== HERO ===== -->
     <section class="container cat-hero">
-        <h1 class="seq-item">Flowers &amp; <span class="highlight">Bouquets</span></h1>
-        <p class="seq-item">Beautiful blooms, thoughtfully arranged for every occasion.</p>
-        <div class="cat-hero-divider seq-item"></div>
+        <h1>Flowers &amp; <span class="highlight">Bouquets</span></h1>
+        <p>Beautiful blooms, thoughtfully arranged for every occasion.</p>
+        <div class="cat-hero-divider"></div>
     </section>
 
     <!-- ===== BOUQUETS ===== -->
     <section id="bouquets" class="container flower-section">
-        <div class="section-header-block reveal-up d1">
+        <div class="section-header-block">
             <span class="eyebrow">Our Collection</span>
             <h2>Bouquets &amp; <span class="accent">Roses</span></h2>
             <div class="tagline">Timeless • Romantic • Luxury</div>
         </div>
 
         <div class="prod-grid">
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic50.jpg" alt="80 Roses with Gyps" /></div>
                 <div class="prod-info">
                     <div class="prod-name">80 Roses with Gyp</div>
                     <div class="prod-price">R2 250</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic51.jpg" alt="40 Roses with Gypsophila" /></div>
                 <div class="prod-info">
                     <div class="prod-name">40 Roses with Gyp</div>
                     <div class="prod-price">R1 250</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic53.jpg" alt="20 Pink Roses with Gypsophila" /></div>
                 <div class="prod-info">
                     <div class="prod-name">20 Pink Roses with Gyp</div>
                     <div class="prod-price">R850</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic54.jpg" alt="20 Red Roses with Gypsophila" /></div>
                 <div class="prod-info">
                     <div class="prod-name">20 Red Roses with Gyp</div>
                     <div class="prod-price">R500</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic55.jpg" alt="20 White Roses with Gypsophila" /></div>
                 <div class="prod-info">
                     <div class="prod-name">20 White Roses with Gyp</div>
                     <div class="prod-price">R600</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic56.jpg" alt="40 Pink Cerise with Gypsophila" /></div>
                 <div class="prod-info">
                     <div class="prod-name">40 Pink Cerise with Gyp</div>
                     <div class="prod-price">R1350</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic57.jpg" alt="100 Pink Cerise with Gypsophila" /></div>
                 <div class="prod-info">
                     <div class="prod-name">100 Pink Cerise with Gyp</div>
                     <div class="prod-price">R2 750</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic58.jpg" alt="20 White Roses" /></div>
                 <div class="prod-info">
                     <div class="prod-name">20 White Roses</div>
                     <div class="prod-price">R600</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic59.jpg" alt="40 Orange Roses with Lilies" /></div>
                 <div class="prod-info">
                     <div class="prod-name">40 Orange Roses with Lilies</div>
                     <div class="prod-price">R1 120</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic58.jpg" alt="20 White Roses" /></div>
                 <div class="prod-info">
                     <div class="prod-name">20 White Roses</div>
                     <div class="prod-price">R650</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic60.jpg" alt="40 Pink Cerise with Luxury Wrapping & Gypsophila" /></div>
                 <div class="prod-info">
                     <div class="prod-name">40 Pink Cerise with Luxury Wrapping &amp; Gyps</div>
                     <div class="prod-price">R1 500</div>
                 </div>
             </div>
-
-            <!-- ===== NEW PRODUCTS (pic61 → pic68) ===== -->
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic61.jpg" alt="Vase Arrangement (White Roses & Lilies)" /></div>
                 <div class="prod-info">
                     <div class="prod-name">Vase Arrangement (White Roses &amp; Lilies)</div>
                     <div class="prod-price">Price on enquiry</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic62.jpg" alt="Sunflower with Gyp" /></div>
                 <div class="prod-info">
                     <div class="prod-name">Sunflower with Gyp</div>
                     <div class="prod-price">Price on enquiry</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic63.jpg" alt="Red/White Roses with Stargazer Lilies" /></div>
                 <div class="prod-info">
                     <div class="prod-name">Red/White Roses with Stargazer Lilies</div>
                     <div class="prod-price">R650</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic64.jpg" alt="Mixed Flowers" /></div>
                 <div class="prod-info">
                     <div class="prod-name">Mixed Flowers</div>
                     <div class="prod-price">R200</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic65.jpg" alt="Sympathy Arrangement Funeral Posies" /></div>
                 <div class="prod-info">
                     <div class="prod-name">Sympathy Arrangement Funeral Posies</div>
                     <div class="prod-price">From R350</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic66.jpg" alt="20 Red/White Roses" /></div>
                 <div class="prod-info">
                     <div class="prod-name">20 Red/White Roses</div>
                     <div class="prod-price">R600</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic67.jpg" alt="100 Roses with Luxury Wrapping" /></div>
                 <div class="prod-info">
                     <div class="prod-name">100 Roses with Luxury Wrapping</div>
                     <div class="prod-price">R3 000</div>
                 </div>
             </div>
-            <div class="prod-card reveal-up d1">
+            <div class="prod-card">
                 <div class="prod-image-wrap"><img src="images/pic68.jpg" alt="40 Red Roses with Gyp and Luxury Wrapping" /></div>
                 <div class="prod-info">
                     <div class="prod-name">40 Red Roses with Gyp and Luxury Wrapping</div>
                     <div class="prod-price">R1 400</div>
                 </div>
             </div>
+            <div class="prod-card">
+                <div class="prod-image-wrap"><img src="images/pic69.jpg" alt="Product 69" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">Product name here</div>
+                    <div class="prod-price">Price here</div>
+                </div>
+            </div>
+            <div class="prod-card">
+                <div class="prod-image-wrap"><img src="images/pic70.jpg" alt="Product 70" /></div>
+                <div class="prod-info">
+                    <div class="prod-name">Product name here</div>
+                    <div class="prod-price">Price here</div>
+                </div>
+            </div>
         </div>
 
-        <div class="section-order reveal-up d2">
+        <div class="section-order">
             <p><strong>Love what you see?</strong> Let's create something beautiful for you.</p>
             <button class="btn-wa-large" onclick="openWhatsAppBouquets()"><i class="fab fa-whatsapp"></i> Order Bouquets on WhatsApp</button>
         </div>
@@ -448,13 +438,13 @@
 
     <!-- ===== EXTRAS ===== -->
     <section id="extras" class="container flower-section">
-        <div class="section-header-block reveal-up d1">
+        <div class="section-header-block">
             <span class="eyebrow">Add-Ons</span>
             <h2>Little <span class="accent">Extras</span></h2>
             <div class="tagline">Little Extras, Big Smiles</div>
         </div>
 
-        <div class="price-card reveal-up d2">
+        <div class="price-card">
             <div class="price-list-header"><span>Item</span><span>Price</span></div>
             <div class="price-row"><span class="row-name">Small Teddy</span><span class="row-price">R69</span></div>
             <div class="price-row"><span class="row-name">Medium Teddy</span><span class="row-price">R100</span></div>
@@ -463,7 +453,7 @@
             <div class="price-row"><span class="row-name">Chocolates</span><span class="row-price">On enquiry</span></div>
         </div>
 
-        <div class="section-order reveal-up d3">
+        <div class="section-order">
             <p><strong>Make it extra special.</strong> Add a little something to your gift.</p>
             <button class="btn-wa-large" onclick="openWhatsAppExtras()"><i class="fab fa-whatsapp"></i> Order Extras</button>
         </div>
@@ -555,13 +545,6 @@
             const msg = encodeURIComponent('Hi The Gift Pantry & Florist, I\'m interested in your extras. Please assist me with availability and ordering.');
             window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
         }
-
-        // ===== SCROLL REVEAL =====
-        const revealElements = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-        }, { threshold: 0.10, rootMargin: '0px 0px -80px 0px' });
-        revealElements.forEach(el => revealObserver.observe(el));
 
         // ===== MODALS =====
         const fullTerms = `
